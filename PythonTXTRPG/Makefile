@@ -1,5 +1,5 @@
-COMPILER = python3
-TARGET = game.py
+COMPILER = python
+TARGET = main.py
 
 run:
 	$(COMPILER) $(TARGET)
