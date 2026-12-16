@@ -1,51 +1,24 @@
-from player import create_character
+from characters import create_character
 from game import start_game
 from extra_funcs import wait_for_enter_key
-# Title Settings
-TITLEWIDTH = 30
-TITLETEXT = "Quzo"
-TITLEBORDER = "=" * TITLEWIDTH
-# Menu Settings
+from extra_funcs import display_title
+from extra_funcs import display_menu
+from extra_funcs import get_menu_input
+
+# Menu list
 menu = [
-    "1. Start Game",
-    "2. Character Creation",
-    "3. Character Info",
-    "4. Exit"
+    "Start Game",
+    "Character Creation",
+    "Character Info",
+    "Exit"
 ]
 MENUITEMS = len(menu)
-MENUWIDTH = 25
-MENUCHARHOR = "-"
-MENUCHARVER = "|"
-MENUBORDER = MENUCHARHOR * MENUWIDTH
 
-# Displaying Title and Menu
-def display_title():
-    print("\n")
-    print(TITLEBORDER)
-    print(TITLETEXT.center(TITLEWIDTH))
-    print(TITLEBORDER, "\n")
-def display_menu():
-    print(MENUBORDER)
-    for i in range(MENUITEMS):
-        print(f"{MENUCHARVER} {menu[i].ljust(MENUWIDTH - 4)} {MENUCHARVER}")
-    print(MENUBORDER, "\n")
 # Display Menu
 def menu_option():
     display_title()
-    display_menu()
-    checking = True
-    # Just makes sure that the user input cannot be invalid
-    # This includes strings and numbers out of range
-    while checking:
-        try:
-            option = int(input(f"Select an option (1-{MENUITEMS}) "))
-            if option <= MENUITEMS and option > 0:
-                checking = False
-            else:
-                print("Option out of range!")
-        except ValueError:
-            print("Invalid input!")
-    return option
+    display_menu(menu, MENUITEMS)
+    return get_menu_input(MENUITEMS)
 
 # main game loop
 def main_menu():

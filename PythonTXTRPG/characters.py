@@ -2,6 +2,12 @@ from extra_funcs import wait_for_enter_key
 
 # Character Info
 class Player:
+    playerOptions = [
+        "Attack",
+        "Defend",
+        "Run"
+    ]
+    optionsNum = len(playerOptions)
     def __init__(self, name="ozuQ", hp=100, charClass="None", gender="None"):
         self.name = name
         self.hp = hp
@@ -20,6 +26,18 @@ class Player:
         # game loop
         wait_for_enter_key()
         print("Returning...")
+
+class Enemy:
+    enemyOptions = [
+        1,2,3,4
+    ]
+    def __init__(self, name="ozuQ", hp=100, enemType="None"):
+        self.name = name
+        self.hp = hp
+        self.enemType = enemType
+
+    def attack(self, attackName):
+        print(f"{self.name} uses {attackName}")
 
 def create_character(player1):
     if not player1 == None:
