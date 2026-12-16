@@ -1,4 +1,4 @@
-# Text-based RPG (Name WIP)
+# Text-based RPG (Quzo)
 
 ## Milestone 1: Game Structure
 
@@ -8,10 +8,10 @@
 - [x] Create main menu
 - [x] Handle player input
 - [x] Handle invalid input
-- [ ] Test menu navigation
+- [x] Test menu navigation
 
 ## Milestone 2: Character System
 
-- [ ] Create player character
-- [ ] Implement character stats
-- [ ] Display character information
+- [x] Create player character
+- [x] Implement character stats
+- [x] Display character information
